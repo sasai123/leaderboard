@@ -1,0 +1,284 @@
+{
+  "updated_at": "2026-12-13T20:06:46+00:00",
+  "platforms": {
+    "htb": "Hack The Box",
+    "thm": "TryHackMe",
+    "rootme": "Root-Me"
+  },
+  "members": [
+    {
+      "pseudo": "Apoc",
+      "platforms": {
+        "htb": {
+          "points": 343,
+          "rank": 74283,
+          "title": "Hacker",
+          "detail": "14 user / 14 root",
+          "solved": 28,
+          "url": "#",
+          "delta_7d": 25,
+          "delta_30d": 128
+        },
+        "thm": {
+          "points": 37005,
+          "rank": 62745,
+          "title": "[0x4]",
+          "detail": "148 rooms",
+          "solved": 148,
+          "url": "#",
+          "delta_7d": 0,
+          "delta_30d": 2182
+        },
+        "rootme": {
+          "points": 3118,
+          "rank": 48781,
+          "title": "hacker",
+          "detail": "124 challenges",
+          "solved": 124,
+          "url": "#",
+          "delta_7d": 110,
+          "delta_30d": 337
+        }
+      },
+      "errors": {},
+      "global_score": 2245,
+      "delta_7d": 135
+    },
+    {
+      "pseudo": "Trinity",
+      "platforms": {
+        "htb": {
+          "points": 604,
+          "rank": 53110,
+          "title": "Hacker",
+          "detail": "25 user / 25 root",
+          "solved": 50,
+          "url": "#",
+          "delta_7d": 58,
+          "delta_30d": 141
+        },
+        "thm": {
+          "points": 26788,
+          "rank": 5776,
+          "title": "[0x4]",
+          "detail": "107 rooms",
+          "solved": 107,
+          "url": "#",
+          "delta_7d": 725,
+          "delta_30d": 5266
+        },
+        "rootme": {
+          "points": 1647,
+          "rank": 5600,
+          "title": "hacker",
+          "detail": "65 challenges",
+          "solved": 65,
+          "url": "#",
+          "delta_7d": 96,
+          "delta_30d": 274
+        }
+      },
+      "errors": {},
+      "global_score": 2041,
+      "delta_7d": 879
+    },
+    {
+      "pseudo": "Morpheus",
+      "platforms": {
+        "htb": {
+          "points": 377,
+          "rank": 44152,
+          "title": "Hacker",
+          "detail": "15 user / 16 root",
+          "solved": 31,
+          "url": "#",
+          "delta_7d": 24,
+          "delta_30d": 148
+        },
+        "thm": {
+          "points": 15186,
+          "rank": 68569,
+          "title": "[0xB]",
+          "detail": "60 rooms",
+          "solved": 60,
+          "url": "#",
+          "delta_7d": 427,
+          "delta_30d": 3224
+        },
+        "rootme": {
+          "points": 3794,
+          "rank": 20021,
+          "title": "hacker",
+          "detail": "151 challenges",
+          "solved": 151,
+          "url": "#",
+          "delta_7d": 92,
+          "delta_30d": 513
+        }
+      },
+      "errors": {},
+      "global_score": 1967,
+      "delta_7d": 543
+    },
+    {
+      "pseudo": "Cypher",
+      "platforms": {
+        "htb": {
+          "points": 332,
+          "rank": 18821,
+          "title": "Hacker",
+          "detail": "13 user / 14 root",
+          "solved": 27,
+          "url": "#",
+          "delta_7d": 36,
+          "delta_30d": 161
+        },
+        "thm": {
+          "points": 42662,
+          "rank": 80856,
+          "title": "[0x9]",
+          "detail": "170 rooms",
+          "solved": 170,
+          "url": "#",
+          "delta_7d": 1319,
+          "delta_30d": 4407
+        },
+        "rootme": {
+          "points": 1138,
+          "rank": 21799,
+          "title": "hacker",
+          "detail": "45 challenges",
+          "solved": 45,
+          "url": "#",
+          "delta_7d": 122,
+          "delta_30d": 460
+        }
+      },
+      "errors": {},
+      "global_score": 1838,
+      "delta_7d": 1477
+    },
+    {
+      "pseudo": "Tank",
+      "platforms": {
+        "htb": {
+          "points": 617,
+          "rank": 81305,
+          "title": "Hacker",
+          "detail": "25 user / 26 root",
+          "solved": 51,
+          "url": "#",
+          "delta_7d": 56,
+          "delta_30d": 181
+        },
+        "thm": {
+          "points": 31043,
+          "rank": 78320,
+          "title": "[0x9]",
+          "detail": "124 rooms",
+          "solved": 124,
+          "url": "#",
+          "delta_7d": 0,
+          "delta_30d": 2079
+        }
+      },
+      "errors": {},
+      "global_score": 1728,
+      "delta_7d": 56
+    },
+    {
+      "pseudo": "Neo",
+      "platforms": {
+        "htb": {
+          "points": 521,
+          "rank": 44944,
+          "title": "Hacker",
+          "detail": "21 user / 22 root",
+          "solved": 43,
+          "url": "#",
+          "delta_7d": 7,
+          "delta_30d": 111
+        },
+        "thm": {
+          "points": 12466,
+          "rank": 48420,
+          "title": "[0x6]",
+          "detail": "49 rooms",
+          "solved": 49,
+          "url": "#",
+          "delta_7d": 213,
+          "delta_30d": 2911
+        },
+        "rootme": {
+          "points": 748,
+          "rank": 26590,
+          "title": "hacker",
+          "detail": "29 challenges",
+          "solved": 29,
+          "url": "#",
+          "delta_7d": 47,
+          "delta_30d": 342
+        }
+      },
+      "errors": {},
+      "global_score": 1334,
+      "delta_7d": 267
+    },
+    {
+      "pseudo": "Mouse",
+      "platforms": {
+        "htb": {
+          "points": 215,
+          "rank": 88817,
+          "title": "Hacker",
+          "detail": "8 user / 9 root",
+          "solved": 17,
+          "url": "#",
+          "delta_7d": 44,
+          "delta_30d": 130
+        },
+        "thm": {
+          "points": 41289,
+          "rank": 55096,
+          "title": "[0x8]",
+          "detail": "165 rooms",
+          "solved": 165,
+          "url": "#",
+          "delta_7d": 567,
+          "delta_30d": 2403
+        }
+      },
+      "errors": {},
+      "global_score": 1316,
+      "delta_7d": 611
+    },
+    {
+      "pseudo": "Switch",
+      "platforms": {
+        "thm": {
+          "points": 11431,
+          "rank": 66994,
+          "title": "[0xC]",
+          "detail": "45 rooms",
+          "solved": 45,
+          "url": "#",
+          "delta_7d": 730,
+          "delta_30d": 3262
+        },
+        "rootme": {
+          "points": 1749,
+          "rank": 70274,
+          "title": "hacker",
+          "detail": "69 challenges",
+          "solved": 69,
+          "url": "#",
+          "delta_7d": 69,
+          "delta_30d": 427
+        }
+      },
+      "errors": {},
+      "global_score": 729,
+      "delta_7d": 799
+    }
+  ]
+}

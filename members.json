@@ -1,0 +1,20 @@
+[
+  {
+    "pseudo": "Neo",
+    "htb_id": 123456,
+    "thm_username": "neo",
+    "rootme_id": 123456
+  },
+  {
+    "pseudo": "Trinity",
+    "htb_id": 234567,
+    "thm_username": "trinity",
+    "rootme_id": null
+  },
+  {
+    "pseudo": "Morpheus",
+    "htb_id": null,
+    "thm_username": "morpheus",
+    "rootme_id": 345678
+  }
+]

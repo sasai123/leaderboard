@@ -1,0 +1,44 @@
+name: Update leaderboard
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # toutes les 3 heures (heure UTC)
+  workflow_dispatch:          # bouton "Run workflow" pour lancer à la main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: leaderboard
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Récupérer les stats
+        env:
+          HTB_TOKEN: ${{ secrets.HTB_TOKEN }}
+          ROOTME_API_KEY: ${{ secrets.ROOTME_API_KEY }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python scripts/fetch_stats.py
+
+      - name: Commit des données
+        run: |
+          git config user.name "leaderboard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data.json docs/history.json
+          if git diff --staged --quiet; then
+            echo "Aucun changement"
+          else
+            git commit -m "chore: update stats $(date -u +'%Y-%m-%d %H:%M')"
+            git push
+          fi

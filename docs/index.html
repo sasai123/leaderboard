@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Leaderboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f0c;
+    --panel: #111813;
+    --panel2: #16201a;
+    --line: #22302677;
+    --text: #d8e6dc;
+    --muted: #7d9184;
+    --accent: #3ef08a;
+    --htb: #9fef00;
+    --thm: #e5484d;
+    --rootme: #4ea8ff;
+    --gold: #f5c542; --silver: #c9d1d9; --bronze: #d08a4f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 Inter, system-ui, sans-serif;
+    background-image: radial-gradient(circle at 20% -10%, #1a3a2433 0, transparent 45%),
+                      linear-gradient(#ffffff05 1px, transparent 1px);
+    background-size: auto, 100% 3px;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px 60px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+  h1 { font: 800 30px/1.1 "JetBrains Mono", monospace; margin: 0; letter-spacing: -0.5px; }
+  h1 .prompt { color: var(--accent); }
+  h1 .cursor { display: inline-block; width: 12px; height: 26px; background: var(--accent); vertical-align: -3px; margin-left: 4px; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .updated { font: 13px "JetBrains Mono", monospace; color: var(--muted); }
+
+  /* Podium */
+  .podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; position: relative; overflow: hidden; }
+  .podium .card { border-top: 3px solid var(--c); }
+  .podium .place { font: 800 13px "JetBrains Mono", monospace; color: var(--c); letter-spacing: 1px; }
+  .podium .name { font: 700 22px "JetBrains Mono", monospace; margin: 6px 0 2px; }
+  .podium .score { color: var(--muted); font-size: 13px; }
+  .podium .score b { color: var(--text); font-family: "JetBrains Mono", monospace; }
+  .podium .delta { position: absolute; top: 18px; right: 18px; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab { background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 8px 14px; border-radius: 8px;
+         font: 600 13px "JetBrains Mono", monospace; cursor: pointer; }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--bg); background: var(--tc, var(--accent)); border-color: var(--tc, var(--accent)); }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; }
+  .table-card { padding: 0; overflow-x: auto; }
+  th { text-align: left; font: 600 11px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: 1px; color: var(--muted);
+       padding: 12px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: var(--panel2); }
+  .num { text-align: right; font-family: "JetBrains Mono", monospace; white-space: nowrap; }
+  .pos { font: 800 15px "JetBrains Mono", monospace; color: var(--muted); width: 48px; }
+  .who { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .avatar { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; font: 800 13px "JetBrains Mono", monospace;
+            color: var(--bg); flex-shrink: 0; }
+  .sub { color: var(--muted); font-size: 12px; font-family: Inter, sans-serif; }
+  .plat-pts { display: flex; flex-direction: column; align-items: flex-end; }
+  .bar { height: 4px; border-radius: 2px; background: var(--line); width: 90px; margin-top: 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--c); }
+  .up { color: var(--accent); font-family: "JetBrains Mono", monospace; font-size: 13px; }
+  .flat { color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 13px; }
+  .stale { color: #f5c542; cursor: help; }
+  .na { color: #3d4c42; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Chart */
+  .chart-card { margin-top: 22px; }
+  .chart-card h2 { font: 700 14px "JetBrains Mono", monospace; margin: 0 0 12px; color: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; margin-top: 10px; }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
+  svg text { fill: var(--muted); font: 11px "JetBrains Mono", monospace; }
+  .err { padding: 40px; text-align: center; color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .podium { grid-template-columns: 1fr; gap: 8px; }
+    .podium .card { padding: 12px 16px; }
+    .podium .name { font-size: 18px; }
+    .hide-sm { display: none; }
+    td, th { padding: 10px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span class="prompt">root@</span><span id="team">team</span>:~#<span class="cursor"></span></h1>
+    <div class="updated" id="updated">chargement…</div>
+  </header>
+
+  <section class="podium" id="podium"></section>
+
+  <nav class="tabs" id="tabs"></nav>
+  <section class="card table-card"><table id="board"></table></section>
+
+  <section class="card chart-card">
+    <h2 id="chart-title">// progression 30 jours</h2>
+    <div id="chart"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+</div>
+
+<script>
+// ====== À personnaliser ======
+const TEAM_NAME = "ma-team";
+// =============================
+
+const PLAT = {
+  htb:    { name: "Hack The Box", short: "HTB",     color: "var(--htb)" },
+  thm:    { name: "TryHackMe",    short: "THM",     color: "var(--thm)" },
+  rootme: { name: "Root-Me",      short: "Root-Me", color: "var(--rootme)" },
+};
+const PALETTE = ["#3ef08a", "#4ea8ff", "#f5c542", "#e5484d", "#b07cff", "#ff8a3d", "#2dd4bf", "#f472b6"];
+let DATA, HISTORY, view = "global";
+
+const $ = (s) => document.querySelector(s);
+const fmt = (n) => n == null ? "—" : Number(n).toLocaleString("fr-FR");
+let COLORS = {};
+const colorOf = (name) => COLORS[name] || PALETTE[0];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const delta = (d) => d > 0 ? `<span class="up">▲ +${fmt(d)}</span>` : `<span class="flat">·</span>`;
+
+function timeAgo(iso) {
+  const min = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (min < 1) return "à l'instant";
+  if (min < 60) return `il y a ${min} min`;
+  if (min < 1440) return `il y a ${Math.round(min / 60)} h`;
+  return `il y a ${Math.round(min / 1440)} j`;
+}
+
+function sorted() {
+  const ms = [...DATA.members];
+  if (view === "global") return ms.sort((a, b) => b.global_score - a.global_score);
+  return ms.filter((m) => m.platforms[view])
+           .sort((a, b) => (b.platforms[view].points || 0) - (a.platforms[view].points || 0));
+}
+
+function renderPodium() {
+  const medals = [["#1", "var(--gold)"], ["#2", "var(--silver)"], ["#3", "var(--bronze)"]];
+  const list = sorted().slice(0, 3);
+  $("#podium").innerHTML = list.map((m, i) => {
+    const pts = view === "global" ? m.global_score : m.platforms[view].points;
+    const d = view === "global" ? m.delta_7d : m.platforms[view].delta_7d;
+    const unit = view === "global" ? "score global" : `pts ${PLAT[view].short}`;
+    return `<div class="card" style="--c:${medals[i][1]}">
+      <div class="place">${medals[i][0]}</div>
+      <div class="name">${esc(m.pseudo)}</div>
+      <div class="score"><b>${fmt(pts)}</b> ${unit}</div>
+      <div class="delta">${delta(d)}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderTabs() {
+  const tabs = [["global", "Général", "var(--accent)"], ...Object.entries(PLAT).map(([k, p]) => [k, p.name, p.color])];
+  $("#tabs").innerHTML = tabs.map(([k, label, c]) =>
+    `<button class="tab ${view === k ? "active" : ""}" style="--tc:${c}" data-k="${k}">${label}</button>`).join("");
+  document.querySelectorAll(".tab").forEach((b) => b.onclick = () => { view = b.dataset.k; render(); });
+}
+
+function platCell(m, p, best) {
+  const s = m.platforms[p];
+  if (!s) return `<td class="num hide-sm"><span class="na">—</span></td>`;
+  const pct = best ? Math.max(2, (s.points / best) * 100) : 0;
+  const stale = s.stale ? ` <span class="stale" title="Dernière valeur connue (erreur API : ${esc(m.errors?.[p])})">⚠</span>` : "";
+  return `<td class="num hide-sm"><div class="plat-pts">
+    <a href="${esc(s.url)}" target="_blank" rel="noopener">${fmt(s.points)}</a>${stale}
+    <div class="bar" style="--c:${PLAT[p].color}"><i style="width:${pct}%"></i></div></div></td>`;
+}
+
+function renderTable() {
+  const list = sorted();
+  const best = Object.fromEntries(Object.keys(PLAT).map((p) =>
+    [p, Math.max(0, ...DATA.members.map((m) => m.platforms[p]?.points || 0))]));
+
+  if (view === "global") {
+    $("#board").innerHTML = `<thead><tr><th>#</th><th>Membre</th>
+      ${Object.values(PLAT).map((p) => `<th class="num hide-sm">${p.short}</th>`).join("")}
+      <th class="num">7 jours</th><th class="num">Score</th></tr></thead><tbody>` +
+      list.map((m, i) => `<tr>
+        <td class="pos">${i + 1}</td>
+        <td><div class="who"><span class="avatar" style="background:${colorOf(m.pseudo)}">${esc(m.pseudo[0]).toUpperCase()}</span>${esc(m.pseudo)}</div></td>
+        ${Object.keys(PLAT).map((p) => platCell(m, p, best[p])).join("")}
+        <td class="num">${delta(m.delta_7d)}</td>
+        <td class="num"><b>${fmt(m.global_score)}</b></td>
+      </tr>`).join("") + "</tbody>";
+    return;
+  }
+  const p = view;
+  $("#board").innerHTML = `<thead><tr><th>#</th><th>Membre</th><th class="hide-sm">Niveau</th>
+    <th class="num hide-sm">Résolus</th><th class="num hide-sm">Rang mondial</th>
+    <th class="num">7 jours</th><th class="num hide-sm">30 jours</th><th class="num">Points</th></tr></thead><tbody>` +
+    list.map((m, i) => {
+      const s = m.platforms[p];
+      return `<tr>
+        <td class="pos">${i + 1}</td>
+        <td><div class="who"><span class="avatar" style="background:${colorOf(m.pseudo)}">${esc(m.pseudo[0]).toUpperCase()}</span>
+          <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(m.pseudo)}</a>${s.stale ? ' <span class="stale" title="Dernière valeur connue">⚠</span>' : ""}</div></td>
+        <td class="hide-sm">${esc(s.title || "")}</td>
+        <td class="num hide-sm">${esc(s.detail || "")}</td>
+        <td class="num hide-sm">${s.rank ? "#" + fmt(s.rank) : "—"}</td>
+        <td class="num">${delta(s.delta_7d)}</td>
+        <td class="num hide-sm">${delta(s.delta_30d)}</td>
+        <td class="num"><b>${fmt(s.points)}</b></td>
+      </tr>`;
+    }).join("") + "</tbody>";
+}
+
+function renderChart() {
+  const days = Object.keys(HISTORY || {}).sort().slice(-30);
+  if (days.length < 2) {
+    $("#chart").innerHTML = `<div class="err">La courbe apparaîtra après 2 jours de collecte.</div>`;
+    $("#legend").innerHTML = ""; return;
+  }
+  // valeur par membre et par jour : points de la plateforme, ou total "brut" ramené en % du meilleur en vue générale
+  const top = sorted().slice(0, 6).map((m) => m.pseudo);
+  const val = (day, name) => {
+    const h = HISTORY[day]?.[name]; if (!h) return null;
+    if (view !== "global") return h[view] ?? null;
+    let t = 0;
+    for (const p of Object.keys(PLAT)) {
+      const best = Math.max(1, ...Object.values(HISTORY[day]).map((x) => x[p] || 0));
+      t += ((h[p] || 0) / best) * 1000;
+    }
+    return Math.round(t);
+  };
+  const series = top.map((n) => ({ n, pts: days.map((d) => val(d, n)) }));
+  const all = series.flatMap((s) => s.pts).filter((v) => v != null);
+  let min = Math.min(...all), max = Math.max(...all);
+  if (min === max) { min -= 1; max += 1; }
+  const W = 1000, H = 260, L = 56, R = 12, T = 10, B = 26;
+  const x = (i) => L + (i / (days.length - 1)) * (W - L - R);
+  const y = (v) => T + (1 - (v - min) / (max - min)) * (H - T - B);
+  const grid = [0, 0.25, 0.5, 0.75, 1].map((f) => {
+    const v = min + f * (max - min), yy = y(v);
+    return `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="#ffffff10"/>
+            <text x="${L - 8}" y="${yy + 4}" text-anchor="end">${fmt(Math.round(v))}</text>`;
+  }).join("");
+  const labels = [0, Math.floor(days.length / 2), days.length - 1].map((i) =>
+    `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === days.length - 1 ? "end" : "middle"}">${days[i].slice(5).split("-").reverse().join("/")}</text>`).join("");
+  const lines = series.map((s) => {
+    const d = s.pts.map((v, i) => v == null ? null : `${x(i)},${y(v)}`).filter(Boolean);
+    return `<polyline fill="none" stroke="${colorOf(s.n)}" stroke-width="2.2" stroke-linejoin="round" points="${d.join(" ")}"/>`;
+  }).join("");
+  $("#chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="none" style="height:260px">${grid}${labels}${lines}</svg>`;
+  $("#legend").innerHTML = series.map((s) => `<span style="--c:${colorOf(s.n)}">${esc(s.n)}</span>`).join("");
+  $("#chart-title").textContent = `// progression 30 jours — ${view === "global" ? "score global" : PLAT[view].name}`;
+}
+
+function render() { renderTabs(); renderPodium(); renderTable(); renderChart(); }
+
+(async () => {
+  $("#team").textContent = TEAM_NAME;
+  document.title = `${TEAM_NAME} · leaderboard`;
+  try {
+    const bust = `?t=${Date.now()}`;
+    [DATA, HISTORY] = await Promise.all([
+      fetch("data.json" + bust).then((r) => r.json()),
+      fetch("history.json" + bust).then((r) => r.json()).catch(() => ({})),
+    ]);
+    [...DATA.members].map((m) => m.pseudo).sort().forEach((n, i) => COLORS[n] = PALETTE[i % PALETTE.length]);
+    $("#updated").textContent = `maj ${timeAgo(DATA.updated_at)} · ${DATA.members.length} membres`;
+    render();
+  } catch (e) {
+    $("#board").innerHTML = `<tr><td class="err">Impossible de charger data.json — lance d'abord le workflow.</td></tr>`;
+    $("#updated").textContent = "";
+  }
+})();
+</script>
+</body>
+</html>
