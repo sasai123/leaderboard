@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T10:08:17+00:00",
+  "updated_at": "2026-12-14T10:14:27+00:00",
   "platforms": {
     "htb": "Hack The Box",
     "thm": "TryHackMe",
@@ -7,38 +7,7 @@
   },
   "members": [
     {
-      "pseudo": "Morpheus",
-      "platforms": {
-        "thm": {
-          "points": 15186,
-          "rank": 68569,
-          "title": "[0xB]",
-          "detail": "60 rooms",
-          "solved": 60,
-          "url": "#",
-          "delta_7d": 0,
-          "delta_30d": 0,
-          "stale": true
-        },
-        "rootme": {
-          "points": 35,
-          "rank": 237607,
-          "title": "visitor",
-          "detail": "4 challenges",
-          "solved": 4,
-          "url": "https://www.root-me.org/Daniel%20Lee",
-          "delta_7d": 0,
-          "delta_30d": 0
-        }
-      },
-      "errors": {
-        "thm": "échec après 3 essais : HTTP Error 429: Too Many Requests"
-      },
-      "global_score": 1567,
-      "delta_7d": 0
-    },
-    {
-      "pseudo": "Trinity",
+      "pseudo": "SAssai",
       "platforms": {
         "htb": {
           "points": 0,
@@ -46,20 +15,19 @@
           "title": "Noob",
           "detail": "0 user / 0 root",
           "solved": 0,
-          "url": "https://app.hackthebox.com/profile/234567",
+          "url": "https://app.hackthebox.com/profile/3706758",
           "delta_7d": 0,
           "delta_30d": 0
         },
-        "thm": {
-          "points": 26788,
-          "rank": 5776,
-          "title": "[0x4]",
-          "detail": "107 rooms",
-          "solved": 107,
-          "url": "#",
+        "rootme": {
+          "points": 1700,
+          "rank": 8411,
+          "title": "trainee",
+          "detail": "92 challenges",
+          "solved": 92,
+          "url": "https://www.root-me.org/Sasai",
           "delta_7d": 0,
-          "delta_30d": 0,
-          "stale": true
+          "delta_30d": 0
         }
       },
       "errors": {
@@ -69,36 +37,15 @@
       "delta_7d": 0
     },
     {
-      "pseudo": "Neo",
+      "pseudo": "Pote1",
       "platforms": {
-        "htb": {
+        "rootme": {
           "points": 0,
           "rank": null,
-          "title": "Noob",
-          "detail": "0 user / 0 root",
+          "title": null,
+          "detail": "0 challenges",
           "solved": 0,
-          "url": "https://app.hackthebox.com/profile/123456",
-          "delta_7d": 0,
-          "delta_30d": 0
-        },
-        "thm": {
-          "points": 12466,
-          "rank": 48420,
-          "title": "[0x6]",
-          "detail": "49 rooms",
-          "solved": 49,
-          "url": "#",
-          "delta_7d": 0,
-          "delta_30d": 0,
-          "stale": true
-        },
-        "rootme": {
-          "points": 10,
-          "rank": 314482,
-          "title": "visitor",
-          "detail": "1 challenges",
-          "solved": 1,
-          "url": "https://www.root-me.org/utf191",
+          "url": "https://www.root-me.org/LE_MEC_TE_BZ",
           "delta_7d": 0,
           "delta_30d": 0
         }
@@ -106,7 +53,7 @@
       "errors": {
         "thm": "échec après 3 essais : HTTP Error 429: Too Many Requests"
       },
-      "global_score": 751,
+      "global_score": 0,
       "delta_7d": 0
     }
   ]
