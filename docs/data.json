@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T10:14:27+00:00",
+  "updated_at": "2026-12-14T10:43:30+00:00",
   "platforms": {
     "htb": "Hack The Box",
     "thm": "TryHackMe",
@@ -7,7 +7,7 @@
   },
   "members": [
     {
-      "pseudo": "SAssai",
+      "pseudo": "Sassai",
       "platforms": {
         "htb": {
           "points": 0,
@@ -37,23 +37,21 @@
       "delta_7d": 0
     },
     {
-      "pseudo": "Pote1",
+      "pseudo": "Arhacknid",
       "platforms": {
         "rootme": {
-          "points": 0,
-          "rank": null,
-          "title": null,
-          "detail": "0 challenges",
-          "solved": 0,
-          "url": "https://www.root-me.org/LE_MEC_TE_BZ",
+          "points": 1145,
+          "rank": 13900,
+          "title": "trainee",
+          "detail": "75 challenges",
+          "solved": 75,
+          "url": "https://www.root-me.org/Arhacknid",
           "delta_7d": 0,
           "delta_30d": 0
         }
       },
-      "errors": {
-        "thm": "échec après 3 essais : HTTP Error 429: Too Many Requests"
-      },
-      "global_score": 0,
+      "errors": {},
+      "global_score": 674,
       "delta_7d": 0
     }
   ]
