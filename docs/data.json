@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T10:43:30+00:00",
+  "updated_at": "2026-12-15T10:07:44+00:00",
   "platforms": {
     "htb": "Hack The Box",
     "thm": "TryHackMe",
@@ -11,17 +11,17 @@
       "platforms": {
         "htb": {
           "points": 0,
-          "rank": null,
+          "rank": 981,
           "title": "Noob",
-          "detail": "0 user / 0 root",
-          "solved": 0,
+          "detail": "1 user / 1 root",
+          "solved": 2,
           "url": "https://app.hackthebox.com/profile/3706758",
           "delta_7d": 0,
           "delta_30d": 0
         },
         "rootme": {
           "points": 1700,
-          "rank": 8411,
+          "rank": 8415,
           "title": "trainee",
           "detail": "92 challenges",
           "solved": 92,
@@ -41,7 +41,7 @@
       "platforms": {
         "rootme": {
           "points": 1145,
-          "rank": 13900,
+          "rank": 13904,
           "title": "trainee",
           "detail": "75 challenges",
           "solved": 75,
