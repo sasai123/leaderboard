@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T13:27:58+00:00",
+  "updated_at": "2026-12-27T19:51:09+00:00",
   "platforms": {
     "htb": "Hack The Box",
     "thm": "TryHackMe",
@@ -41,7 +41,7 @@
       "platforms": {
         "rootme": {
           "points": 1145,
-          "rank": 13931,
+          "rank": 13932,
           "title": "trainee",
           "detail": "75 challenges",
           "solved": 75,
